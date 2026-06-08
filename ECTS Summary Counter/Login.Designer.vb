@@ -26,19 +26,21 @@ Partial Class Login
         Me.Label1 = New System.Windows.Forms.Label()
         Me.PictureBox1 = New System.Windows.Forms.PictureBox()
         Me.Panel1 = New System.Windows.Forms.Panel()
+        Me.rbLogin = New System.Windows.Forms.RadioButton()
+        Me.rbGeneral = New System.Windows.Forms.RadioButton()
         Me.cbRemember = New System.Windows.Forms.CheckBox()
         Me.Panel2 = New System.Windows.Forms.Panel()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.PictureBox3 = New System.Windows.Forms.PictureBox()
         Me.PictureBox2 = New System.Windows.Forms.PictureBox()
         Me.Label3 = New System.Windows.Forms.Label()
-        Me.btnLogin = New System.Windows.Forms.Button()
         Me.tbUsername = New System.Windows.Forms.TextBox()
         Me.Label4 = New System.Windows.Forms.Label()
         Me.tbPassword = New System.Windows.Forms.TextBox()
-        Me.rbGeneral = New System.Windows.Forms.RadioButton()
-        Me.rbLogin = New System.Windows.Forms.RadioButton()
         Me.Panel3 = New System.Windows.Forms.Panel()
+        Me.btnLogin = New System.Windows.Forms.Button()
+        Me.Label5 = New System.Windows.Forms.Label()
+        Me.lblServerStatus = New System.Windows.Forms.Label()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.Panel1.SuspendLayout()
         Me.Panel2.SuspendLayout()
@@ -92,6 +94,30 @@ Partial Class Login
         Me.Panel1.Size = New System.Drawing.Size(360, 352)
         Me.Panel1.TabIndex = 6
         '
+        'rbLogin
+        '
+        Me.rbLogin.AutoSize = True
+        Me.rbLogin.Font = New System.Drawing.Font("Arial", 9.75!, System.Drawing.FontStyle.Bold)
+        Me.rbLogin.Location = New System.Drawing.Point(191, 101)
+        Me.rbLogin.Name = "rbLogin"
+        Me.rbLogin.Size = New System.Drawing.Size(61, 20)
+        Me.rbLogin.TabIndex = 14
+        Me.rbLogin.TabStop = True
+        Me.rbLogin.Text = "Login"
+        Me.rbLogin.UseVisualStyleBackColor = True
+        '
+        'rbGeneral
+        '
+        Me.rbGeneral.AutoSize = True
+        Me.rbGeneral.Font = New System.Drawing.Font("Arial", 9.75!, System.Drawing.FontStyle.Bold)
+        Me.rbGeneral.Location = New System.Drawing.Point(99, 101)
+        Me.rbGeneral.Name = "rbGeneral"
+        Me.rbGeneral.Size = New System.Drawing.Size(76, 20)
+        Me.rbGeneral.TabIndex = 13
+        Me.rbGeneral.TabStop = True
+        Me.rbGeneral.Text = "General"
+        Me.rbGeneral.UseVisualStyleBackColor = True
+        '
         'cbRemember
         '
         Me.cbRemember.AutoSize = True
@@ -102,6 +128,7 @@ Partial Class Login
         Me.cbRemember.TabIndex = 12
         Me.cbRemember.Text = "Remember Me"
         Me.cbRemember.UseVisualStyleBackColor = True
+        Me.cbRemember.Visible = False
         '
         'Panel2
         '
@@ -157,21 +184,9 @@ Partial Class Login
         Me.Label3.TabIndex = 4
         Me.Label3.Text = "Username :"
         '
-        'btnLogin
-        '
-        Me.btnLogin.BackColor = System.Drawing.Color.FromArgb(CType(CType(6, Byte), Integer), CType(CType(36, Byte), Integer), CType(CType(165, Byte), Integer))
-        Me.btnLogin.FlatStyle = System.Windows.Forms.FlatStyle.Popup
-        Me.btnLogin.Font = New System.Drawing.Font("Arial", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnLogin.ForeColor = System.Drawing.Color.White
-        Me.btnLogin.Location = New System.Drawing.Point(76, 146)
-        Me.btnLogin.Name = "btnLogin"
-        Me.btnLogin.Size = New System.Drawing.Size(153, 31)
-        Me.btnLogin.TabIndex = 8
-        Me.btnLogin.Text = "Login"
-        Me.btnLogin.UseVisualStyleBackColor = False
-        '
         'tbUsername
         '
+        Me.tbUsername.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper
         Me.tbUsername.Font = New System.Drawing.Font("Arial", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.tbUsername.Location = New System.Drawing.Point(78, 160)
         Me.tbUsername.Name = "tbUsername"
@@ -201,30 +216,6 @@ Partial Class Login
         Me.tbPassword.TextAlign = System.Windows.Forms.HorizontalAlignment.Center
         Me.tbPassword.UseSystemPasswordChar = True
         '
-        'rbGeneral
-        '
-        Me.rbGeneral.AutoSize = True
-        Me.rbGeneral.Font = New System.Drawing.Font("Arial", 9.75!, System.Drawing.FontStyle.Bold)
-        Me.rbGeneral.Location = New System.Drawing.Point(99, 101)
-        Me.rbGeneral.Name = "rbGeneral"
-        Me.rbGeneral.Size = New System.Drawing.Size(76, 20)
-        Me.rbGeneral.TabIndex = 13
-        Me.rbGeneral.TabStop = True
-        Me.rbGeneral.Text = "General"
-        Me.rbGeneral.UseVisualStyleBackColor = True
-        '
-        'rbLogin
-        '
-        Me.rbLogin.AutoSize = True
-        Me.rbLogin.Font = New System.Drawing.Font("Arial", 9.75!, System.Drawing.FontStyle.Bold)
-        Me.rbLogin.Location = New System.Drawing.Point(191, 101)
-        Me.rbLogin.Name = "rbLogin"
-        Me.rbLogin.Size = New System.Drawing.Size(61, 20)
-        Me.rbLogin.TabIndex = 14
-        Me.rbLogin.TabStop = True
-        Me.rbLogin.Text = "Login"
-        Me.rbLogin.UseVisualStyleBackColor = True
-        '
         'Panel3
         '
         Me.Panel3.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
@@ -234,6 +225,41 @@ Partial Class Login
         Me.Panel3.Size = New System.Drawing.Size(311, 202)
         Me.Panel3.TabIndex = 15
         '
+        'btnLogin
+        '
+        Me.btnLogin.BackColor = System.Drawing.Color.FromArgb(CType(CType(6, Byte), Integer), CType(CType(36, Byte), Integer), CType(CType(165, Byte), Integer))
+        Me.btnLogin.FlatStyle = System.Windows.Forms.FlatStyle.Popup
+        Me.btnLogin.Font = New System.Drawing.Font("Arial", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnLogin.ForeColor = System.Drawing.Color.White
+        Me.btnLogin.Location = New System.Drawing.Point(76, 146)
+        Me.btnLogin.Name = "btnLogin"
+        Me.btnLogin.Size = New System.Drawing.Size(153, 31)
+        Me.btnLogin.TabIndex = 8
+        Me.btnLogin.Text = "Login"
+        Me.btnLogin.UseVisualStyleBackColor = False
+        '
+        'Label5
+        '
+        Me.Label5.AutoSize = True
+        Me.Label5.BackColor = System.Drawing.Color.Transparent
+        Me.Label5.Font = New System.Drawing.Font("Mongolian Baiti", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label5.Location = New System.Drawing.Point(434, 404)
+        Me.Label5.Name = "Label5"
+        Me.Label5.Size = New System.Drawing.Size(113, 16)
+        Me.Label5.TabIndex = 14
+        Me.Label5.Text = "Server Status :"
+        '
+        'lblServerStatus
+        '
+        Me.lblServerStatus.AutoSize = True
+        Me.lblServerStatus.BackColor = System.Drawing.Color.Transparent
+        Me.lblServerStatus.Font = New System.Drawing.Font("Mongolian Baiti", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblServerStatus.Location = New System.Drawing.Point(566, 404)
+        Me.lblServerStatus.Name = "lblServerStatus"
+        Me.lblServerStatus.Size = New System.Drawing.Size(103, 16)
+        Me.lblServerStatus.TabIndex = 13
+        Me.lblServerStatus.Text = "Server Status"
+        '
         'Login
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -241,12 +267,19 @@ Partial Class Login
         Me.BackgroundImage = CType(resources.GetObject("$this.BackgroundImage"), System.Drawing.Image)
         Me.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.ClientSize = New System.Drawing.Size(800, 450)
+        Me.Controls.Add(Me.Label5)
+        Me.Controls.Add(Me.lblServerStatus)
         Me.Controls.Add(Me.Label1)
         Me.Controls.Add(Me.PictureBox1)
         Me.Controls.Add(Me.Panel1)
         Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
+        Me.MaximizeBox = False
+        Me.MaximumSize = New System.Drawing.Size(816, 489)
+        Me.MinimizeBox = False
+        Me.MinimumSize = New System.Drawing.Size(816, 489)
         Me.Name = "Login"
-        Me.Text = "Form1"
+        Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
+        Me.Text = "MIS v0.0.2.4"
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.Panel1.ResumeLayout(False)
         Me.Panel1.PerformLayout()
@@ -276,4 +309,6 @@ Partial Class Login
     Friend WithEvents rbLogin As RadioButton
     Friend WithEvents rbGeneral As RadioButton
     Friend WithEvents Panel3 As Panel
+    Friend WithEvents Label5 As Label
+    Friend WithEvents lblServerStatus As Label
 End Class

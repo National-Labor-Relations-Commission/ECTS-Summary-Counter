@@ -8,12 +8,12 @@ Imports System.Runtime.InteropServices
 
 ' Review the values of the assembly attributes
 
-<Assembly: AssemblyTitle("ECTS Summary Counter")>
-<Assembly: AssemblyDescription("")>
-<Assembly: AssemblyCompany("")>
-<Assembly: AssemblyProduct("ECTS Summary Counter")>
+<Assembly: AssemblyTitle("Monitoring Information System")>
+<Assembly: AssemblyDescription("Monitoring System")>
+<Assembly: AssemblyCompany("National Labor Relations Commission")>
+<Assembly: AssemblyProduct("Monitoring Information System")>
 <Assembly: AssemblyCopyright("Copyright ©  2025")>
-<Assembly: AssemblyTrademark("")>
+<Assembly: AssemblyTrademark("JMC")>
 
 <Assembly: ComVisible(False)>
 
@@ -28,5 +28,5 @@ Imports System.Runtime.InteropServices
 '      Revision
 '
 
-<Assembly: AssemblyVersion("1.0.0.0")>
-<Assembly: AssemblyFileVersion("1.0.0.0")>
+<Assembly: AssemblyVersion("0.0.2.4")>
+<Assembly: AssemblyFileVersion("0.0.2.4")>
