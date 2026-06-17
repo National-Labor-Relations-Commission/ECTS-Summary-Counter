@@ -279,7 +279,7 @@ Partial Class Login
         Me.MinimumSize = New System.Drawing.Size(816, 489)
         Me.Name = "Login"
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
-        Me.Text = "MIS v0.0.2.4"
+        Me.Text = "MIS v0.0.2.5"
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.Panel1.ResumeLayout(False)
         Me.Panel1.PerformLayout()

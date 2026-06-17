@@ -56,7 +56,7 @@ Namespace My
         
         <Global.System.Configuration.UserScopedSettingAttribute(),  _
          Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
-         Global.System.Configuration.DefaultSettingValueAttribute("4.193.204.42")>  _
+         Global.System.Configuration.DefaultSettingValueAttribute("66.42.55.61")>  _
         Public Property Server() As String
             Get
                 Return CType(Me("Server"),String)
@@ -164,7 +164,7 @@ Namespace My
         
         <Global.System.Configuration.UserScopedSettingAttribute(),  _
          Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
-         Global.System.Configuration.DefaultSettingValueAttribute("4.193.204.42")>  _
+         Global.System.Configuration.DefaultSettingValueAttribute("66.42.55.61")>  _
         Public Property Server_test() As String
             Get
                 Return CType(Me("Server_test"),String)
@@ -200,7 +200,7 @@ Namespace My
         
         <Global.System.Configuration.UserScopedSettingAttribute(),  _
          Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
-         Global.System.Configuration.DefaultSettingValueAttribute("4.193.204.43")>  _
+         Global.System.Configuration.DefaultSettingValueAttribute("")>  _
         Public Property Alternate_Server() As String
             Get
                 Return CType(Me("Alternate_Server"),String)
@@ -212,7 +212,7 @@ Namespace My
         
         <Global.System.Configuration.UserScopedSettingAttribute(),  _
          Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
-         Global.System.Configuration.DefaultSettingValueAttribute("4.193.204.43")>  _
+         Global.System.Configuration.DefaultSettingValueAttribute("")>  _
         Public Property Alternate_Server_Test() As String
             Get
                 Return CType(Me("Alternate_Server_Test"),String)

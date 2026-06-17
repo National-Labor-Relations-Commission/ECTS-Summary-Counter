@@ -93,6 +93,9 @@ Partial Class Home
         Dim DataGridViewCellStyle68 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle69 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle70 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle71 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle72 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle73 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Me.Panel1 = New System.Windows.Forms.Panel()
         Me.Label11 = New System.Windows.Forms.Label()
         Me.btnLogout = New System.Windows.Forms.Button()
@@ -636,6 +639,19 @@ Partial Class Home
         Me.dgvNLRCDevices = New System.Windows.Forms.DataGridView()
         Me.Panel80 = New System.Windows.Forms.Panel()
         Me.Label159 = New System.Windows.Forms.Label()
+        Me.atpVisitorLogs = New System.Windows.Forms.TabPage()
+        Me.TextBox2 = New System.Windows.Forms.TextBox()
+        Me.Button6 = New System.Windows.Forms.Button()
+        Me.Label153 = New System.Windows.Forms.Label()
+        Me.Panel77 = New System.Windows.Forms.Panel()
+        Me.Label154 = New System.Windows.Forms.Label()
+        Me.Label157 = New System.Windows.Forms.Label()
+        Me.DateTimePicker1 = New System.Windows.Forms.DateTimePicker()
+        Me.DateTimePicker2 = New System.Windows.Forms.DateTimePicker()
+        Me.Panel81 = New System.Windows.Forms.Panel()
+        Me.DataGridView1 = New System.Windows.Forms.DataGridView()
+        Me.Panel82 = New System.Windows.Forms.Panel()
+        Me.Label158 = New System.Windows.Forms.Label()
         Me.FlowLayoutPanel1 = New System.Windows.Forms.FlowLayoutPanel()
         Me.btnSearchData = New System.Windows.Forms.Button()
         Me.Panel72 = New System.Windows.Forms.Panel()
@@ -661,6 +677,7 @@ Partial Class Home
         Me.btnWithMailing = New System.Windows.Forms.Button()
         Me.Button5 = New System.Windows.Forms.Button()
         Me.Panel26 = New System.Windows.Forms.Panel()
+        Me.Button4 = New System.Windows.Forms.Button()
         Me.btnNLRCDevices = New System.Windows.Forms.Button()
         Me.btnLoginHistory = New System.Windows.Forms.Button()
         Me.btnTicketingSystem = New System.Windows.Forms.Button()
@@ -805,6 +822,11 @@ Partial Class Home
         Me.Panel79.SuspendLayout
         CType(Me.dgvNLRCDevices, System.ComponentModel.ISupportInitialize).BeginInit
         Me.Panel80.SuspendLayout
+        Me.atpVisitorLogs.SuspendLayout
+        Me.Panel77.SuspendLayout
+        Me.Panel81.SuspendLayout
+        CType(Me.DataGridView1, System.ComponentModel.ISupportInitialize).BeginInit
+        Me.Panel82.SuspendLayout
         Me.FlowLayoutPanel1.SuspendLayout
         Me.Panel72.SuspendLayout
         Me.Panel2.SuspendLayout
@@ -1038,6 +1060,7 @@ Partial Class Home
         Me.aTabControl1.Controls.Add(Me.atpLoginHistory)
         Me.aTabControl1.Controls.Add(Me.atpSummaryReport)
         Me.aTabControl1.Controls.Add(Me.atpNLRCDevices)
+        Me.aTabControl1.Controls.Add(Me.atpVisitorLogs)
         Me.aTabControl1.Location = New System.Drawing.Point(197, 120)
         Me.aTabControl1.Name = "aTabControl1"
         Me.aTabControl1.SelectedIndex = 0
@@ -7645,6 +7668,174 @@ Partial Class Home
         Me.Label159.TabIndex = 36
         Me.Label159.Text = "NLRC DEVICES"
         '
+        'atpVisitorLogs
+        '
+        Me.atpVisitorLogs.Controls.Add(Me.TextBox2)
+        Me.atpVisitorLogs.Controls.Add(Me.Button6)
+        Me.atpVisitorLogs.Controls.Add(Me.Label153)
+        Me.atpVisitorLogs.Controls.Add(Me.Panel77)
+        Me.atpVisitorLogs.Controls.Add(Me.Panel81)
+        Me.atpVisitorLogs.Controls.Add(Me.Panel82)
+        Me.atpVisitorLogs.Location = New System.Drawing.Point(4, 4)
+        Me.atpVisitorLogs.Name = "atpVisitorLogs"
+        Me.atpVisitorLogs.Size = New System.Drawing.Size(1047, 652)
+        Me.atpVisitorLogs.TabIndex = 29
+        Me.atpVisitorLogs.Text = "TabPage1"
+        Me.atpVisitorLogs.UseVisualStyleBackColor = True
+        '
+        'TextBox2
+        '
+        Me.TextBox2.Font = New System.Drawing.Font("Arial", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.TextBox2.Location = New System.Drawing.Point(793, 94)
+        Me.TextBox2.Name = "TextBox2"
+        Me.TextBox2.Size = New System.Drawing.Size(223, 22)
+        Me.TextBox2.TabIndex = 111
+        '
+        'Button6
+        '
+        Me.Button6.BackColor = System.Drawing.Color.FromArgb(CType(CType(6, Byte), Integer), CType(CType(36, Byte), Integer), CType(CType(165, Byte), Integer))
+        Me.Button6.FlatAppearance.BorderSize = 0
+        Me.Button6.FlatStyle = System.Windows.Forms.FlatStyle.Popup
+        Me.Button6.Font = New System.Drawing.Font("Tahoma", 9.75!, CType((System.Drawing.FontStyle.Bold Or System.Drawing.FontStyle.Underline), System.Drawing.FontStyle), System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button6.ForeColor = System.Drawing.Color.White
+        Me.Button6.Location = New System.Drawing.Point(351, 87)
+        Me.Button6.Name = "Button6"
+        Me.Button6.Size = New System.Drawing.Size(70, 28)
+        Me.Button6.TabIndex = 113
+        Me.Button6.Text = "Search"
+        Me.Button6.UseVisualStyleBackColor = False
+        '
+        'Label153
+        '
+        Me.Label153.AutoSize = True
+        Me.Label153.Font = New System.Drawing.Font("Arial", 12.0!, CType((System.Drawing.FontStyle.Bold Or System.Drawing.FontStyle.Underline), System.Drawing.FontStyle), System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label153.Location = New System.Drawing.Point(699, 96)
+        Me.Label153.Name = "Label153"
+        Me.Label153.Size = New System.Drawing.Size(88, 19)
+        Me.Label153.TabIndex = 110
+        Me.Label153.Text = "SEARCH :"
+        '
+        'Panel77
+        '
+        Me.Panel77.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D
+        Me.Panel77.Controls.Add(Me.Label154)
+        Me.Panel77.Controls.Add(Me.Label157)
+        Me.Panel77.Controls.Add(Me.DateTimePicker1)
+        Me.Panel77.Controls.Add(Me.DateTimePicker2)
+        Me.Panel77.Location = New System.Drawing.Point(31, 86)
+        Me.Panel77.Name = "Panel77"
+        Me.Panel77.Size = New System.Drawing.Size(314, 30)
+        Me.Panel77.TabIndex = 112
+        '
+        'Label154
+        '
+        Me.Label154.AutoSize = True
+        Me.Label154.BackColor = System.Drawing.Color.Transparent
+        Me.Label154.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label154.ForeColor = System.Drawing.Color.Black
+        Me.Label154.Location = New System.Drawing.Point(163, 7)
+        Me.Label154.Name = "Label154"
+        Me.Label154.Size = New System.Drawing.Size(22, 13)
+        Me.Label154.TabIndex = 46
+        Me.Label154.Text = "TO"
+        '
+        'Label157
+        '
+        Me.Label157.AutoSize = True
+        Me.Label157.BackColor = System.Drawing.Color.Transparent
+        Me.Label157.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label157.ForeColor = System.Drawing.Color.Black
+        Me.Label157.Location = New System.Drawing.Point(12, 1)
+        Me.Label157.Name = "Label157"
+        Me.Label157.Size = New System.Drawing.Size(39, 26)
+        Me.Label157.TabIndex = 45
+        Me.Label157.Text = "DATE " & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "FROM"
+        '
+        'DateTimePicker1
+        '
+        Me.DateTimePicker1.CustomFormat = "  MM-dd-yyyy"
+        Me.DateTimePicker1.Font = New System.Drawing.Font("Tahoma", 8.25!)
+        Me.DateTimePicker1.Format = System.Windows.Forms.DateTimePickerFormat.Custom
+        Me.DateTimePicker1.Location = New System.Drawing.Point(191, 2)
+        Me.DateTimePicker1.Name = "DateTimePicker1"
+        Me.DateTimePicker1.Size = New System.Drawing.Size(100, 21)
+        Me.DateTimePicker1.TabIndex = 93
+        '
+        'DateTimePicker2
+        '
+        Me.DateTimePicker2.CustomFormat = "  MM-dd-yyyy"
+        Me.DateTimePicker2.Font = New System.Drawing.Font("Tahoma", 8.25!)
+        Me.DateTimePicker2.Format = System.Windows.Forms.DateTimePickerFormat.Custom
+        Me.DateTimePicker2.Location = New System.Drawing.Point(57, 3)
+        Me.DateTimePicker2.Name = "DateTimePicker2"
+        Me.DateTimePicker2.Size = New System.Drawing.Size(100, 21)
+        Me.DateTimePicker2.TabIndex = 92
+        '
+        'Panel81
+        '
+        Me.Panel81.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D
+        Me.Panel81.Controls.Add(Me.DataGridView1)
+        Me.Panel81.Location = New System.Drawing.Point(31, 122)
+        Me.Panel81.Name = "Panel81"
+        Me.Panel81.Size = New System.Drawing.Size(985, 501)
+        Me.Panel81.TabIndex = 108
+        '
+        'DataGridView1
+        '
+        Me.DataGridView1.AllowUserToAddRows = False
+        Me.DataGridView1.AllowUserToDeleteRows = False
+        Me.DataGridView1.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill
+        Me.DataGridView1.BackgroundColor = System.Drawing.Color.White
+        Me.DataGridView1.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D
+        DataGridViewCellStyle71.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
+        DataGridViewCellStyle71.BackColor = System.Drawing.SystemColors.Control
+        DataGridViewCellStyle71.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        DataGridViewCellStyle71.ForeColor = System.Drawing.SystemColors.WindowText
+        DataGridViewCellStyle71.SelectionBackColor = System.Drawing.SystemColors.Highlight
+        DataGridViewCellStyle71.SelectionForeColor = System.Drawing.SystemColors.HighlightText
+        DataGridViewCellStyle71.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
+        Me.DataGridView1.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle71
+        Me.DataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
+        Me.DataGridView1.Location = New System.Drawing.Point(17, 28)
+        Me.DataGridView1.Name = "DataGridView1"
+        Me.DataGridView1.ReadOnly = True
+        DataGridViewCellStyle72.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter
+        DataGridViewCellStyle72.BackColor = System.Drawing.SystemColors.Control
+        DataGridViewCellStyle72.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        DataGridViewCellStyle72.ForeColor = System.Drawing.SystemColors.WindowText
+        DataGridViewCellStyle72.SelectionBackColor = System.Drawing.SystemColors.Highlight
+        DataGridViewCellStyle72.SelectionForeColor = System.Drawing.SystemColors.HighlightText
+        DataGridViewCellStyle72.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
+        Me.DataGridView1.RowHeadersDefaultCellStyle = DataGridViewCellStyle72
+        Me.DataGridView1.RowHeadersVisible = False
+        DataGridViewCellStyle73.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle73.Font = New System.Drawing.Font("Times New Roman", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        DataGridViewCellStyle73.ForeColor = System.Drawing.Color.Black
+        Me.DataGridView1.RowsDefaultCellStyle = DataGridViewCellStyle73
+        Me.DataGridView1.Size = New System.Drawing.Size(950, 461)
+        Me.DataGridView1.TabIndex = 35
+        '
+        'Panel82
+        '
+        Me.Panel82.BackColor = System.Drawing.Color.FromArgb(CType(CType(139, Byte), Integer), CType(CType(154, Byte), Integer), CType(CType(220, Byte), Integer))
+        Me.Panel82.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.Panel82.Controls.Add(Me.Label158)
+        Me.Panel82.Location = New System.Drawing.Point(31, 30)
+        Me.Panel82.Name = "Panel82"
+        Me.Panel82.Size = New System.Drawing.Size(985, 34)
+        Me.Panel82.TabIndex = 109
+        '
+        'Label158
+        '
+        Me.Label158.AutoSize = True
+        Me.Label158.Font = New System.Drawing.Font("Times New Roman", 26.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label158.ForeColor = System.Drawing.Color.White
+        Me.Label158.Location = New System.Drawing.Point(302, -3)
+        Me.Label158.Name = "Label158"
+        Me.Label158.Size = New System.Drawing.Size(369, 40)
+        Me.Label158.TabIndex = 36
+        Me.Label158.Text = "VISITOR LOGS DATA"
+        '
         'FlowLayoutPanel1
         '
         Me.FlowLayoutPanel1.BackColor = System.Drawing.Color.Transparent
@@ -7691,7 +7882,7 @@ Partial Class Home
         Me.Panel72.Controls.Add(Me.btnRespondent)
         Me.Panel72.Location = New System.Drawing.Point(3, 39)
         Me.Panel72.Name = "Panel72"
-        Me.Panel72.Size = New System.Drawing.Size(169, 147)
+        Me.Panel72.Size = New System.Drawing.Size(169, 150)
         Me.Panel72.TabIndex = 14
         Me.Panel72.Visible = False
         '
@@ -7749,7 +7940,7 @@ Partial Class Home
         Me.Button1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(6, Byte), Integer), CType(CType(36, Byte), Integer), CType(CType(165, Byte), Integer))
         Me.Button1.Image = Global.ECTS_Summary_Counter.My.Resources.Resources.down
         Me.Button1.ImageAlign = System.Drawing.ContentAlignment.MiddleRight
-        Me.Button1.Location = New System.Drawing.Point(3, 192)
+        Me.Button1.Location = New System.Drawing.Point(3, 195)
         Me.Button1.Name = "Button1"
         Me.Button1.Size = New System.Drawing.Size(169, 30)
         Me.Button1.TabIndex = 12
@@ -7766,9 +7957,9 @@ Partial Class Home
         Me.Panel2.Controls.Add(Me.btnRaffleandTransfer)
         Me.Panel2.Controls.Add(Me.btnRaffleChanges)
         Me.Panel2.Controls.Add(Me.btnViewerUsage)
-        Me.Panel2.Location = New System.Drawing.Point(3, 228)
+        Me.Panel2.Location = New System.Drawing.Point(3, 231)
         Me.Panel2.Name = "Panel2"
-        Me.Panel2.Size = New System.Drawing.Size(169, 234)
+        Me.Panel2.Size = New System.Drawing.Size(169, 233)
         Me.Panel2.TabIndex = 13
         Me.Panel2.Visible = False
         '
@@ -7856,7 +8047,7 @@ Partial Class Home
         Me.Button2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(6, Byte), Integer), CType(CType(36, Byte), Integer), CType(CType(165, Byte), Integer))
         Me.Button2.Image = Global.ECTS_Summary_Counter.My.Resources.Resources.down
         Me.Button2.ImageAlign = System.Drawing.ContentAlignment.MiddleRight
-        Me.Button2.Location = New System.Drawing.Point(3, 468)
+        Me.Button2.Location = New System.Drawing.Point(3, 470)
         Me.Button2.Name = "Button2"
         Me.Button2.Size = New System.Drawing.Size(169, 30)
         Me.Button2.TabIndex = 14
@@ -7874,9 +8065,9 @@ Partial Class Home
         Me.Panel24.Controls.Add(Me.btnIndustryClass)
         Me.Panel24.Controls.Add(Me.btnSPM)
         Me.Panel24.Controls.Add(Me.btnSeabasedLandbased)
-        Me.Panel24.Location = New System.Drawing.Point(3, 504)
+        Me.Panel24.Location = New System.Drawing.Point(3, 506)
         Me.Panel24.Name = "Panel24"
-        Me.Panel24.Size = New System.Drawing.Size(169, 220)
+        Me.Panel24.Size = New System.Drawing.Size(169, 221)
         Me.Panel24.TabIndex = 15
         Me.Panel24.Visible = False
         '
@@ -7934,7 +8125,7 @@ Partial Class Home
         Me.Button3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(6, Byte), Integer), CType(CType(36, Byte), Integer), CType(CType(165, Byte), Integer))
         Me.Button3.Image = Global.ECTS_Summary_Counter.My.Resources.Resources.down
         Me.Button3.ImageAlign = System.Drawing.ContentAlignment.MiddleRight
-        Me.Button3.Location = New System.Drawing.Point(3, 730)
+        Me.Button3.Location = New System.Drawing.Point(3, 733)
         Me.Button3.Name = "Button3"
         Me.Button3.Size = New System.Drawing.Size(169, 30)
         Me.Button3.TabIndex = 16
@@ -7950,9 +8141,9 @@ Partial Class Home
         Me.Panel25.Controls.Add(Me.btnWithMailing)
         Me.Panel25.Controls.Add(Me.btnCAA)
         Me.Panel25.Controls.Add(Me.btnCaseBreakdown)
-        Me.Panel25.Location = New System.Drawing.Point(3, 766)
+        Me.Panel25.Location = New System.Drawing.Point(3, 769)
         Me.Panel25.Name = "Panel25"
-        Me.Panel25.Size = New System.Drawing.Size(169, 167)
+        Me.Panel25.Size = New System.Drawing.Size(169, 163)
         Me.Panel25.TabIndex = 17
         Me.Panel25.Visible = False
         '
@@ -8010,7 +8201,7 @@ Partial Class Home
         Me.Button5.ForeColor = System.Drawing.Color.FromArgb(CType(CType(6, Byte), Integer), CType(CType(36, Byte), Integer), CType(CType(165, Byte), Integer))
         Me.Button5.Image = Global.ECTS_Summary_Counter.My.Resources.Resources.down
         Me.Button5.ImageAlign = System.Drawing.ContentAlignment.MiddleRight
-        Me.Button5.Location = New System.Drawing.Point(3, 939)
+        Me.Button5.Location = New System.Drawing.Point(3, 938)
         Me.Button5.Name = "Button5"
         Me.Button5.Size = New System.Drawing.Size(169, 30)
         Me.Button5.TabIndex = 19
@@ -8021,17 +8212,33 @@ Partial Class Home
         'Panel26
         '
         Me.Panel26.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D
+        Me.Panel26.Controls.Add(Me.Button4)
         Me.Panel26.Controls.Add(Me.btnNLRCDevices)
         Me.Panel26.Controls.Add(Me.btnLoginHistory)
         Me.Panel26.Controls.Add(Me.btnTicketingSystem)
         Me.Panel26.Controls.Add(Me.btnOnlineFramework)
         Me.Panel26.Controls.Add(Me.btnInternetUsage)
         Me.Panel26.Controls.Add(Me.btnITStaffPerformance)
-        Me.Panel26.Location = New System.Drawing.Point(3, 975)
+        Me.Panel26.Location = New System.Drawing.Point(3, 974)
         Me.Panel26.Name = "Panel26"
-        Me.Panel26.Size = New System.Drawing.Size(169, 186)
+        Me.Panel26.Size = New System.Drawing.Size(169, 216)
         Me.Panel26.TabIndex = 20
         Me.Panel26.Visible = False
+        '
+        'Button4
+        '
+        Me.Button4.BackColor = System.Drawing.Color.Transparent
+        Me.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.Button4.Font = New System.Drawing.Font("Tahoma", 9.75!, CType((System.Drawing.FontStyle.Bold Or System.Drawing.FontStyle.Underline), System.Drawing.FontStyle), System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button4.ForeColor = System.Drawing.Color.FromArgb(CType(CType(6, Byte), Integer), CType(CType(36, Byte), Integer), CType(CType(165, Byte), Integer))
+        Me.Button4.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
+        Me.Button4.Location = New System.Drawing.Point(3, 181)
+        Me.Button4.Name = "Button4"
+        Me.Button4.Size = New System.Drawing.Size(159, 25)
+        Me.Button4.TabIndex = 16
+        Me.Button4.Text = "Visitor Logs"
+        Me.Button4.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText
+        Me.Button4.UseVisualStyleBackColor = False
         '
         'btnNLRCDevices
         '
@@ -8157,7 +8364,7 @@ Partial Class Home
         Me.MinimumSize = New System.Drawing.Size(1280, 800)
         Me.Name = "Home"
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
-        Me.Text = "MIS v0.0.2.4"
+        Me.Text = "MIS v0.0.2.5"
         Me.Panel1.ResumeLayout(False)
         Me.Panel1.PerformLayout
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit
@@ -8388,6 +8595,14 @@ Partial Class Home
         CType(Me.dgvNLRCDevices, System.ComponentModel.ISupportInitialize).EndInit
         Me.Panel80.ResumeLayout(False)
         Me.Panel80.PerformLayout
+        Me.atpVisitorLogs.ResumeLayout(False)
+        Me.atpVisitorLogs.PerformLayout
+        Me.Panel77.ResumeLayout(False)
+        Me.Panel77.PerformLayout
+        Me.Panel81.ResumeLayout(False)
+        CType(Me.DataGridView1, System.ComponentModel.ISupportInitialize).EndInit
+        Me.Panel82.ResumeLayout(False)
+        Me.Panel82.PerformLayout
         Me.FlowLayoutPanel1.ResumeLayout(False)
         Me.Panel72.ResumeLayout(False)
         Me.Panel2.ResumeLayout(False)
@@ -8973,4 +9188,18 @@ Partial Class Home
     Friend WithEvents dgvNLRCDevices As DataGridView
     Friend WithEvents Panel80 As Panel
     Friend WithEvents Label159 As Label
+    Friend WithEvents Button4 As Button
+    Friend WithEvents atpVisitorLogs As TabPage
+    Friend WithEvents TextBox2 As TextBox
+    Friend WithEvents Button6 As Button
+    Friend WithEvents Label153 As Label
+    Friend WithEvents Panel77 As Panel
+    Friend WithEvents Label154 As Label
+    Friend WithEvents Label157 As Label
+    Friend WithEvents DateTimePicker1 As DateTimePicker
+    Friend WithEvents DateTimePicker2 As DateTimePicker
+    Friend WithEvents Panel81 As Panel
+    Friend WithEvents DataGridView1 As DataGridView
+    Friend WithEvents Panel82 As Panel
+    Friend WithEvents Label158 As Label
 End Class

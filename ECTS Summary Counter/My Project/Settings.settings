@@ -3,7 +3,7 @@
   <Profiles />
   <Settings>
     <Setting Name="Server" Type="System.String" Scope="User">
-      <Value Profile="(Default)">4.193.204.42</Value>
+      <Value Profile="(Default)">66.42.55.61</Value>
     </Setting>
     <Setting Name="Database" Type="System.String" Scope="User">
       <Value Profile="(Default)">ects</Value>
@@ -30,7 +30,7 @@
       <Value Profile="(Default)">test_main_nlrc_db</Value>
     </Setting>
     <Setting Name="Server_test" Type="System.String" Scope="User">
-      <Value Profile="(Default)">4.193.204.42</Value>
+      <Value Profile="(Default)">66.42.55.61</Value>
     </Setting>
     <Setting Name="Environment" Type="System.String" Scope="User">
       <Value Profile="(Default)">DEV</Value>
@@ -39,10 +39,10 @@
       <Value Profile="(Default)" />
     </Setting>
     <Setting Name="Alternate_Server" Type="System.String" Scope="User">
-      <Value Profile="(Default)">4.193.204.43</Value>
+      <Value Profile="(Default)" />
     </Setting>
     <Setting Name="Alternate_Server_Test" Type="System.String" Scope="User">
-      <Value Profile="(Default)">4.193.204.43</Value>
+      <Value Profile="(Default)" />
     </Setting>
   </Settings>
 </SettingsFile>

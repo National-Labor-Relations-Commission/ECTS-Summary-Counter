@@ -21460,6 +21460,18 @@ ORDER BY
 
             Dim clickedHeader As String = Convert.ToString(clickedCol.HeaderText).Trim()
 
+            Dim isMailedCases As Boolean =
+            String.Equals(clickedHeader, "Mailed Cases", StringComparison.OrdinalIgnoreCase)
+
+            Dim isCOFCases As Boolean =
+            String.Equals(clickedHeader, "Finality Updated Cases", StringComparison.OrdinalIgnoreCase)
+
+            Dim isUpdatedCases As Boolean =
+    String.Equals(clickedHeader, "Updated Cases", StringComparison.OrdinalIgnoreCase)
+
+            Dim isScheduledCases As Boolean =
+    String.Equals(clickedHeader, "Schedule Used Cases", StringComparison.OrdinalIgnoreCase)
+
             Dim isThirdCol As Boolean =
             String.Equals(clickedHeader, "Updated Cases", StringComparison.OrdinalIgnoreCase) OrElse
             String.Equals(clickedHeader, "Mailed Cases", StringComparison.OrdinalIgnoreCase) OrElse
@@ -21468,6 +21480,10 @@ ORDER BY
             String.Equals(clickedHeader, "Disposed Cases Counted", StringComparison.OrdinalIgnoreCase)
 
             Dim isFourthCol As Boolean =
+            String.Equals(clickedHeader, "Total Cases (Updated)", StringComparison.OrdinalIgnoreCase) OrElse
+            String.Equals(clickedHeader, "Total Cases (Mailed)", StringComparison.OrdinalIgnoreCase) OrElse
+            String.Equals(clickedHeader, "Total Cases (Finality)", StringComparison.OrdinalIgnoreCase) OrElse
+            String.Equals(clickedHeader, "Total Cases (Schedule)", StringComparison.OrdinalIgnoreCase) OrElse
             String.Equals(clickedHeader, "Total Cases", StringComparison.OrdinalIgnoreCase)
 
             If Not isThirdCol AndAlso Not isFourthCol Then Exit Sub
@@ -21488,11 +21504,817 @@ ORDER BY
             If Not Decimal.TryParse(rawVal, clickedValue) Then Exit Sub
             If clickedValue <= 0D Then Exit Sub
 
+            ' Special drilldown for Mailed Cases column
+            If isMailedCases Then
+                LoadSummaryReportMailedCasesDecisionMailingDrilldown(rab, arbiterName)
+                Exit Sub
+            End If
+
+            ' Special drilldown for Finality Updated Cases column
+            If isCOFCases Then
+                LoadSummaryReportFinalityUpdatedCasesDrilldown(rab, arbiterName)
+                Exit Sub
+            End If
+
+            ' Special drilldown for Updated Cases column
+            If isUpdatedCases Then
+                LoadSummaryReportUpdatedCasesDrilldown(rab, arbiterName)
+                Exit Sub
+            End If
+
+            ' Special drilldown for Schedule Used Cases column
+            If isScheduledCases Then
+                LoadSummaryReportScheduleUsedCasesDrilldown(rab, arbiterName)
+                Exit Sub
+            End If
+
+            ' Default drilldown for other Summary Report columns
             LoadSummaryReportDetailDrilldown(rab, arbiterName, e.ColumnIndex)
 
         Catch ex As Exception
             MessageBox.Show("Error loading detail drilldown: " & ex.Message,
                         "Drilldown Error",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error)
+        End Try
+    End Sub
+
+    Private Sub LoadSummaryReportScheduleUsedCasesDrilldown(rab As String, arbiterName As String)
+        Try
+            ' VALIDATION
+            If String.IsNullOrWhiteSpace(ms_connection2) Then
+                MessageBox.Show("Database connection string is missing.",
+                            "Connection Error",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Error)
+                Exit Sub
+            End If
+
+            If dtpSummaryReportFROM Is Nothing OrElse dtpSummaryReportTO Is Nothing Then
+                MessageBox.Show("Summary report date filters are not initialized.",
+                            "Initialization Error",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Error)
+                Exit Sub
+            End If
+
+            If String.IsNullOrWhiteSpace(rab) Then
+                MessageBox.Show("Invalid RAB value.",
+                            "Validation",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Warning)
+                Exit Sub
+            End If
+
+            If String.IsNullOrWhiteSpace(arbiterName) Then
+                MessageBox.Show("Invalid arbiter name.",
+                            "Validation",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Warning)
+                Exit Sub
+            End If
+
+            Dim dateFrom As Date = dtpSummaryReportFROM.Value.Date
+            Dim dateTo As Date = dtpSummaryReportTO.Value.Date
+
+            If dateTo < dateFrom Then
+                MessageBox.Show("The 'TO' date cannot be earlier than the 'FROM' date.",
+                            "Invalid Date Range",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Error)
+                Exit Sub
+            End If
+
+            Dim dateToExclusive As Date = dateTo.AddDays(1)
+
+            Dim orgCode As String = rab.Trim().ToUpperInvariant()
+            Dim arbiterNameUpper As String = arbiterName.Trim().ToUpperInvariant()
+
+            Dim sql As String =
+"SELECT
+    d.docket_number AS `Docket Number`,
+    d.org_code AS `RAB / Office`,
+
+    c.case_type_code AS `Case Type`,
+    c.case_title AS `Case Title`,
+    DATE_FORMAT(c.filed_date, '%Y-%m-%d %H:%i:%s') AS `Filed Date`,
+
+    DATE_FORMAT(ld.date_disposed, '%Y-%m-%d %H:%i:%s') AS `Date Disposed`,
+    ld.won_by AS `Won By`,
+    IFNULL(pdt.disposition_type, 'Pending') AS `Disposition Type`,
+
+    TRIM(CONCAT_WS(' ', u.fname, NULLIF(u.mname, ''), u.lname)) AS `Arbiter Name`,
+
+    GROUP_CONCAT(
+        DISTINCT DATE_FORMAT(pas.available_date, '%Y-%m-%d %H:%i:%s')
+        ORDER BY pas.available_date
+        SEPARATOR '\n'
+    ) AS `Scheduled Date`
+
+FROM ects.cases c
+
+INNER JOIN ects_core.users u
+    ON u.user_id = c.process_by
+
+INNER JOIN ects_core.user_roles ur
+    ON ur.user_id = u.user_id
+   AND ur.role_code = 'LABOR_ARBITER'
+
+INNER JOIN ects.dockets d
+    ON d.docket_id = c.docket_id
+
+INNER JOIN ects.docket_tasks dt
+    ON dt.case_id = c.case_id
+   AND dt.docket_id = c.docket_id
+   AND dt.availability_schedule_id IS NOT NULL
+
+INNER JOIN ects.param_availability_schedule pas
+    ON pas.availability_schedule_id = dt.availability_schedule_id
+
+LEFT JOIN (
+    SELECT 
+        dd.docket_id,
+        dd.disposition_id,
+        dd.disposition_type_id,
+        dd.date_disposed,
+        dd.won_by
+    FROM ects.docket_disposition dd
+    INNER JOIN (
+        SELECT 
+            docket_id, 
+            MAX(disposition_id) AS max_disposition_id
+        FROM ects.docket_disposition
+        GROUP BY docket_id
+    ) x
+        ON x.docket_id = dd.docket_id
+       AND x.max_disposition_id = dd.disposition_id
+) ld
+    ON ld.docket_id = c.docket_id
+
+LEFT JOIN ects.param_disposition_types pdt
+    ON pdt.disposition_type_id = ld.disposition_type_id
+
+WHERE
+    c.process_by IS NOT NULL
+    AND c.case_type_code = 'CASE'
+
+    -- Based on FILED DATE so the drilldown count matches the Summary Report cell.
+    AND c.filed_date >= @DateFrom
+    AND c.filed_date <  @DateToExclusive
+
+    -- Match clicked RAB row.
+    AND UPPER(TRIM(d.org_code)) = @OrgCode
+
+    -- Match clicked arbiter from Summary Report row.
+    AND UPPER(TRIM(CONCAT_WS(' ', u.fname, NULLIF(u.mname, ''), u.lname))) = @ArbiterName
+
+GROUP BY
+    d.docket_number,
+    d.org_code,
+    c.case_type_code,
+    c.case_title,
+    c.filed_date,
+    ld.date_disposed,
+    ld.won_by,
+    pdt.disposition_type,
+    u.user_id,
+    u.fname,
+    u.mname,
+    u.lname
+
+ORDER BY
+    c.filed_date ASC,
+    d.docket_number ASC,
+    c.case_title ASC;"
+
+            Dim dtResult As New DataTable()
+
+            Using conn As New MySqlConnection(ms_connection2),
+              cmd As New MySqlCommand(sql, conn)
+
+                cmd.CommandType = CommandType.Text
+                cmd.Parameters.Clear()
+
+                cmd.Parameters.Add("@DateFrom", MySqlDbType.DateTime).Value = dateFrom
+                cmd.Parameters.Add("@DateToExclusive", MySqlDbType.DateTime).Value = dateToExclusive
+                cmd.Parameters.Add("@OrgCode", MySqlDbType.VarChar).Value = orgCode
+                cmd.Parameters.Add("@ArbiterName", MySqlDbType.VarChar).Value = arbiterNameUpper
+
+                Using da As New MySqlDataAdapter(cmd)
+                    conn.Open()
+                    da.Fill(dtResult)
+                End Using
+            End Using
+
+            If dtResult.Rows.Count = 0 Then
+                MessageBox.Show("No schedule used cases found for the selected RAB, arbiter, and filed date range.",
+                            "No Records",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Information)
+            End If
+
+            ShowSummaryReportDetailPopup(
+            dtResult,
+            "Schedule Used Cases Details - " & rab & " - " & arbiterName
+        )
+
+        Catch ex As MySqlException
+            MessageBox.Show("MySQL error loading schedule used cases details: " & ex.Message,
+                        "Database Error",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error)
+
+        Catch ex As Exception
+            MessageBox.Show("Error loading schedule used cases details: " & ex.Message,
+                        "Application Error",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error)
+        End Try
+    End Sub
+
+    Private Sub LoadSummaryReportUpdatedCasesDrilldown(rab As String, arbiterName As String)
+        Try
+            ' VALIDATION
+            If String.IsNullOrWhiteSpace(ms_connection2) Then
+                MessageBox.Show("Database connection string is missing.",
+                            "Connection Error",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Error)
+                Exit Sub
+            End If
+
+            If dtpSummaryReportFROM Is Nothing OrElse dtpSummaryReportTO Is Nothing Then
+                MessageBox.Show("Summary report date filters are not initialized.",
+                            "Initialization Error",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Error)
+                Exit Sub
+            End If
+
+            If String.IsNullOrWhiteSpace(rab) Then
+                MessageBox.Show("Invalid RAB value.",
+                            "Validation",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Warning)
+                Exit Sub
+            End If
+
+            If String.IsNullOrWhiteSpace(arbiterName) Then
+                MessageBox.Show("Invalid arbiter name.",
+                            "Validation",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Warning)
+                Exit Sub
+            End If
+
+            Dim dateFrom As Date = dtpSummaryReportFROM.Value.Date
+            Dim dateTo As Date = dtpSummaryReportTO.Value.Date
+
+            If dateTo < dateFrom Then
+                MessageBox.Show("The 'TO' date cannot be earlier than the 'FROM' date.",
+                            "Invalid Date Range",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Error)
+                Exit Sub
+            End If
+
+            Dim dateToExclusive As Date = dateTo.AddDays(1)
+
+            Dim orgCode As String = rab.Trim().ToUpperInvariant()
+            Dim arbiterNameUpper As String = arbiterName.Trim().ToUpperInvariant()
+
+            Dim sql As String =
+"SELECT DISTINCT
+    d.docket_number AS `Docket Number`,
+    d.org_code AS `RAB`,
+
+    c.case_type_code AS `Case Type`,
+    c.case_title AS `Case Title`,
+    DATE_FORMAT(c.filed_date, '%Y-%m-%d %H:%i:%s') AS `Filed Date`,
+
+    DATE_FORMAT(ld.date_disposed, '%Y-%m-%d %H:%i:%s') AS `Date Disposed`,
+    ld.won_by AS `Won By`,
+    IFNULL(pdt.disposition_type, 'Pending') AS `Disposition Type`,
+
+    TRIM(CONCAT_WS(' ', u.fname, NULLIF(u.mname, ''), u.lname)) AS `Arbiter Name`
+
+FROM ects.cases c
+
+INNER JOIN ects_core.users u
+    ON u.user_id = c.process_by
+
+INNER JOIN (
+    SELECT DISTINCT user_id
+    FROM ects_core.user_roles
+    WHERE role_code = 'LABOR_ARBITER'
+) ur
+    ON ur.user_id = u.user_id
+
+INNER JOIN ects.dockets d
+    ON d.docket_id = c.docket_id
+
+INNER JOIN (
+    SELECT 
+        dd.docket_id,
+        dd.disposition_id,
+        dd.disposition_type_id,
+        dd.date_disposed,
+        dd.won_by
+    FROM ects.docket_disposition dd
+    INNER JOIN (
+        SELECT 
+            docket_id, 
+            MAX(disposition_id) AS max_disposition_id
+        FROM ects.docket_disposition
+        GROUP BY docket_id
+    ) x
+        ON x.docket_id = dd.docket_id
+       AND x.max_disposition_id = dd.disposition_id
+) ld
+    ON ld.docket_id = c.docket_id
+
+LEFT JOIN ects.param_disposition_types pdt
+    ON pdt.disposition_type_id = ld.disposition_type_id
+
+WHERE
+    c.process_by IS NOT NULL
+    AND c.case_type_code = 'CASE'
+
+    -- Based on FILED DATE so the drilldown count matches the Summary Report cell.
+    AND c.filed_date >= @DateFrom
+    AND c.filed_date <  @DateToExclusive
+
+    -- Match clicked RAB row.
+    AND UPPER(TRIM(d.org_code)) = @OrgCode
+
+    -- Match clicked arbiter from Summary Report row.
+    AND UPPER(TRIM(CONCAT_WS(' ', u.fname, NULLIF(u.mname, ''), u.lname))) = @ArbiterName
+
+ORDER BY
+    c.filed_date ASC,
+    d.docket_number ASC,
+    c.case_title ASC;"
+
+            Dim dt As New DataTable()
+
+            Using conn As New MySqlConnection(ms_connection2),
+              cmd As New MySqlCommand(sql, conn)
+
+                cmd.CommandType = CommandType.Text
+                cmd.Parameters.Clear()
+
+                cmd.Parameters.Add("@DateFrom", MySqlDbType.DateTime).Value = dateFrom
+                cmd.Parameters.Add("@DateToExclusive", MySqlDbType.DateTime).Value = dateToExclusive
+                cmd.Parameters.Add("@OrgCode", MySqlDbType.VarChar).Value = orgCode
+                cmd.Parameters.Add("@ArbiterName", MySqlDbType.VarChar).Value = arbiterNameUpper
+
+                Using da As New MySqlDataAdapter(cmd)
+                    conn.Open()
+                    da.Fill(dt)
+                End Using
+            End Using
+
+            If dt.Rows.Count = 0 Then
+                MessageBox.Show("No updated cases found for the selected RAB, arbiter, and filed date range.",
+                            "No Records",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Information)
+            End If
+
+            ShowSummaryReportDetailPopup(
+            dt,
+            "Updated Cases Details - " & rab & " - " & arbiterName
+        )
+
+        Catch ex As MySqlException
+            MessageBox.Show("MySQL error loading updated cases details: " & ex.Message,
+                        "Database Error",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error)
+
+        Catch ex As Exception
+            MessageBox.Show("Error loading updated cases details: " & ex.Message,
+                        "Application Error",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error)
+        End Try
+    End Sub
+
+    Private Sub LoadSummaryReportFinalityUpdatedCasesDrilldown(rab As String, arbiterName As String)
+        Try
+            ' VALIDATION
+            If String.IsNullOrWhiteSpace(ms_connection2) Then
+                MessageBox.Show("Database connection string is missing.",
+                            "Connection Error",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Error)
+                Exit Sub
+            End If
+
+            If dtpSummaryReportFROM Is Nothing OrElse dtpSummaryReportTO Is Nothing Then
+                MessageBox.Show("Summary report date filters are not initialized.",
+                            "Initialization Error",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Error)
+                Exit Sub
+            End If
+
+            If String.IsNullOrWhiteSpace(rab) Then
+                MessageBox.Show("Invalid RAB value.",
+                            "Validation",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Warning)
+                Exit Sub
+            End If
+
+            If String.IsNullOrWhiteSpace(arbiterName) Then
+                MessageBox.Show("Invalid arbiter name.",
+                            "Validation",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Warning)
+                Exit Sub
+            End If
+
+            Dim dateFrom As Date = dtpSummaryReportFROM.Value.Date
+            Dim dateTo As Date = dtpSummaryReportTO.Value.Date
+
+            If dateTo < dateFrom Then
+                MessageBox.Show("The 'TO' date cannot be earlier than the 'FROM' date.",
+                            "Invalid Date Range",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Error)
+                Exit Sub
+            End If
+
+            Dim dateToExclusive As Date = dateTo.AddDays(1)
+
+            Dim orgCode As String = rab.Trim().ToUpperInvariant()
+            Dim arbiterNameUpper As String = arbiterName.Trim().ToUpperInvariant()
+
+            ' Keep this if your Summary Report Finality count also uses this cutoff.
+            ' This matches your sample query: AND ld.date_disposed >= '2025-09-01'
+            Dim dispositionDateFrom As Date = New Date(2025, 9, 1)
+
+            Dim sql As String =
+"SELECT DISTINCT
+    d.docket_number AS `Docket Number`,
+    d.org_code AS `RAB`,
+
+    c.case_type_code AS `Case Type`,
+    c.case_title AS `Case Title`,
+    DATE_FORMAT(c.filed_date, '%Y-%m-%d %H:%i:%s') AS `Date Filed`,
+
+    DATE_FORMAT(ld.date_disposed, '%Y-%m-%d %H:%i:%s') AS `Date Disposed`,
+    ld.won_by AS `Won By`,
+    IFNULL(pdt.disposition_type, 'Pending') AS `Disposition Type`,
+
+    'UPDATED' AS `Finality Status`,
+
+    fr.entry_ids AS `Entry ID`,
+    fr.reference_ids AS `Reference ID`,
+
+    fr.date_issued AS `Date Issued`,
+    fr.date_finality AS `Date Finality`,
+    fr.dispositive_portion AS `Dispositive Portion`,
+
+    TRIM(CONCAT_WS(' ', u.fname, NULLIF(u.mname, ''), u.lname)) AS `Arbiter`
+
+FROM ects.cases c
+
+INNER JOIN ects_core.users u
+    ON u.user_id = c.process_by
+
+INNER JOIN (
+    SELECT DISTINCT user_id
+    FROM ects_core.user_roles
+    WHERE role_code = 'LABOR_ARBITER'
+) ur
+    ON ur.user_id = u.user_id
+
+INNER JOIN ects.dockets d
+    ON d.docket_id = c.docket_id
+
+INNER JOIN (
+    SELECT 
+        dd.docket_id,
+        dd.disposition_id,
+        dd.disposition_type_id,
+        dd.date_disposed,
+        dd.won_by
+    FROM ects.docket_disposition dd
+    INNER JOIN (
+        SELECT 
+            docket_id, 
+            MAX(disposition_id) AS max_disposition_id
+        FROM ects.docket_disposition
+        GROUP BY docket_id
+    ) x
+        ON x.docket_id = dd.docket_id
+       AND x.max_disposition_id = dd.disposition_id
+) ld
+    ON ld.docket_id = c.docket_id
+
+LEFT JOIN ects.param_disposition_types pdt
+    ON pdt.disposition_type_id = ld.disposition_type_id
+
+INNER JOIN (
+    SELECT 
+        def.docket_id,
+
+        GROUP_CONCAT(
+            DISTINCT def.entry_id
+            ORDER BY def.entry_id
+            SEPARATOR ', '
+        ) AS entry_ids,
+
+        GROUP_CONCAT(
+            DISTINCT ech.reference_id
+            ORDER BY ech.reference_id
+            SEPARATOR ', '
+        ) AS reference_ids,
+
+        GROUP_CONCAT(
+            DISTINCT def.date_issued
+            ORDER BY def.date_issued
+            SEPARATOR ', '
+        ) AS date_issued,
+
+        GROUP_CONCAT(
+            DISTINCT def.date_finality
+            ORDER BY def.date_finality
+            SEPARATOR ', '
+        ) AS date_finality,
+
+        GROUP_CONCAT(
+            DISTINCT def.dispositive_portion
+            ORDER BY def.entry_id
+            SEPARATOR '\n---\n'
+        ) AS dispositive_portion
+
+    FROM ects.docket_entry_finality def
+
+    INNER JOIN main_nlrc_db.execCOFEX_history ech
+        ON ech.entry_id = def.entry_id
+
+    WHERE ech.reference_id IS NOT NULL
+      AND TRIM(ech.reference_id) <> ''
+
+    GROUP BY def.docket_id
+) fr
+    ON fr.docket_id = c.docket_id
+
+WHERE
+    c.process_by IS NOT NULL
+    AND c.case_type_code = 'CASE'
+
+    -- IMPORTANT:
+    -- Based on FILED DATE so the drilldown count matches the Summary Report cell.
+    AND c.filed_date >= @DateFrom
+    AND c.filed_date <  @DateToExclusive
+
+    -- Same as your summary denominator / sample query.
+    AND ld.date_disposed >= @DispositionDateFrom
+
+    -- Match clicked RAB row.
+    AND UPPER(TRIM(d.org_code)) = @OrgCode
+
+    -- Match clicked arbiter from Summary Report row.
+    AND UPPER(TRIM(CONCAT_WS(' ', u.fname, NULLIF(u.mname, ''), u.lname))) = @ArbiterName
+
+ORDER BY
+    ld.date_disposed ASC,
+    d.docket_number ASC,
+    c.case_title ASC;"
+
+            Dim dt As New DataTable()
+
+            Using conn As New MySqlConnection(ms_connection2),
+              cmd As New MySqlCommand(sql, conn)
+
+                cmd.CommandType = CommandType.Text
+                cmd.Parameters.Clear()
+
+                cmd.Parameters.Add("@DateFrom", MySqlDbType.DateTime).Value = dateFrom
+                cmd.Parameters.Add("@DateToExclusive", MySqlDbType.DateTime).Value = dateToExclusive
+                cmd.Parameters.Add("@DispositionDateFrom", MySqlDbType.DateTime).Value = dispositionDateFrom
+                cmd.Parameters.Add("@OrgCode", MySqlDbType.VarChar).Value = orgCode
+                cmd.Parameters.Add("@ArbiterName", MySqlDbType.VarChar).Value = arbiterNameUpper
+
+                Using da As New MySqlDataAdapter(cmd)
+                    conn.Open()
+                    da.Fill(dt)
+                End Using
+            End Using
+
+            If dt.Rows.Count = 0 Then
+                MessageBox.Show("No finality updated cases found for the selected RAB, arbiter, and filed date range.",
+                            "No Records",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Information)
+            End If
+
+            ShowSummaryReportDetailPopup(
+            dt,
+            "Finality Updated Cases Details - " & rab & " - " & arbiterName
+        )
+
+        Catch ex As MySqlException
+            MessageBox.Show("MySQL error loading finality updated cases details: " & ex.Message,
+                        "Database Error",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error)
+
+        Catch ex As Exception
+            MessageBox.Show("Error loading finality updated cases details: " & ex.Message,
+                        "Application Error",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error)
+        End Try
+    End Sub
+
+    Private Sub LoadSummaryReportMailedCasesDecisionMailingDrilldown(rab As String, arbiterName As String)
+        Try
+            ' VALIDATION
+            If String.IsNullOrWhiteSpace(ms_connection2) Then
+                MessageBox.Show("Database connection string is missing.",
+                            "Connection Error",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Error)
+                Exit Sub
+            End If
+
+            If dtpSummaryReportFROM Is Nothing OrElse dtpSummaryReportTO Is Nothing Then
+                MessageBox.Show("Summary report date filters are not initialized.",
+                            "Initialization Error",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Error)
+                Exit Sub
+            End If
+
+            If String.IsNullOrWhiteSpace(rab) Then
+                MessageBox.Show("Invalid RAB value.",
+                            "Validation",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Warning)
+                Exit Sub
+            End If
+
+            If String.IsNullOrWhiteSpace(arbiterName) Then
+                MessageBox.Show("Invalid arbiter name.",
+                            "Validation",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Warning)
+                Exit Sub
+            End If
+
+            Dim dateFrom As Date = dtpSummaryReportFROM.Value.Date
+            Dim dateTo As Date = dtpSummaryReportTO.Value.Date
+
+            If dateTo < dateFrom Then
+                MessageBox.Show("The 'TO' date cannot be earlier than the 'FROM' date.",
+                            "Invalid Date Range",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Error)
+                Exit Sub
+            End If
+
+            Dim dateToExclusive As Date = dateTo.AddDays(1)
+
+            Dim orgCode As String = rab.Trim().ToUpperInvariant()
+            Dim arbiterNameUpper As String = arbiterName.Trim().ToUpperInvariant()
+
+            ' Keep this if your displayed Mailed Cases count also uses this disposition cutoff.
+            ' If your summary count uses the date picker FROM instead, change this to:
+            ' Dim dispositionDateFrom As Date = dateFrom
+            Dim dispositionDateFrom As Date = New Date(2025, 9, 1)
+
+            Dim sql As String =
+"SELECT DISTINCT
+    d.docket_number AS `Docket Number`,
+    d.org_code AS `RAB`,
+
+    c.case_type_code AS `Case Type`,
+    c.case_title AS `Case Title`,
+    DATE_FORMAT(c.filed_date, '%Y-%m-%d %H:%i:%s') AS `Filed Date`,
+
+    DATE_FORMAT(ld.date_disposed, '%Y-%m-%d %H:%i:%s') AS `Date Disposed`,
+    ld.won_by AS `Won By`,
+    IFNULL(pdt.disposition_type, 'Pending') AS `Disposition Type`,
+
+    TRIM(CONCAT_WS(' ', u.fname, NULLIF(u.mname, ''), u.lname)) AS `Labor Arbiter`,
+
+    'MAILED' AS `Mailing Status`
+
+FROM ects.cases c
+
+INNER JOIN ects_core.users u
+    ON u.user_id = c.process_by
+
+INNER JOIN (
+    SELECT DISTINCT user_id
+    FROM ects_core.user_roles
+    WHERE role_code = 'LABOR_ARBITER'
+) ur
+    ON ur.user_id = u.user_id
+
+INNER JOIN ects.dockets d
+    ON d.docket_id = c.docket_id
+
+INNER JOIN (
+    SELECT
+        dd.docket_id,
+        dd.disposition_id,
+        dd.disposition_type_id,
+        dd.date_disposed,
+        dd.won_by
+    FROM ects.docket_disposition dd
+    INNER JOIN (
+        SELECT
+            docket_id,
+            MAX(disposition_id) AS max_disposition_id
+        FROM ects.docket_disposition
+        GROUP BY docket_id
+    ) x
+        ON x.docket_id = dd.docket_id
+       AND x.max_disposition_id = dd.disposition_id
+) ld
+    ON ld.docket_id = c.docket_id
+
+LEFT JOIN ects.param_disposition_types pdt
+    ON pdt.disposition_type_id = ld.disposition_type_id
+
+INNER JOIN (
+    SELECT DISTINCT
+        dmh.docket_id
+    FROM main_nlrc_db.decision_mailing_history dmh
+    WHERE TRIM(UPPER(dmh.mailing_details)) = 'MAILED'
+) mh
+    ON mh.docket_id = c.docket_id
+
+WHERE
+    c.process_by IS NOT NULL
+    AND c.case_type_code = 'CASE'
+
+    -- IMPORTANT:
+    -- This is based on FILED DATE so it matches the Summary Report cell count.
+    AND c.filed_date >= @DateFrom
+    AND c.filed_date <  @DateToExclusive
+
+    -- This follows your supplied query.
+    AND ld.date_disposed >= @DispositionDateFrom
+
+    -- Match clicked RAB.
+    AND UPPER(TRIM(d.org_code)) = @OrgCode
+
+    -- Match clicked arbiter from Summary Report row.
+    AND UPPER(TRIM(CONCAT_WS(' ', u.fname, NULLIF(u.mname, ''), u.lname))) = @ArbiterName
+
+ORDER BY
+    c.filed_date ASC,
+    d.docket_number ASC,
+    c.case_title ASC;"
+
+            Dim dt As New DataTable()
+
+            Using conn As New MySqlConnection(ms_connection2),
+              cmd As New MySqlCommand(sql, conn)
+
+                cmd.CommandType = CommandType.Text
+                cmd.Parameters.Clear()
+
+                cmd.Parameters.Add("@OrgCode", MySqlDbType.VarChar).Value = orgCode
+                cmd.Parameters.Add("@DateFrom", MySqlDbType.DateTime).Value = dateFrom
+                cmd.Parameters.Add("@DateToExclusive", MySqlDbType.DateTime).Value = dateToExclusive
+                cmd.Parameters.Add("@DispositionDateFrom", MySqlDbType.DateTime).Value = dispositionDateFrom
+                cmd.Parameters.Add("@ArbiterName", MySqlDbType.VarChar).Value = arbiterNameUpper
+
+                Using da As New MySqlDataAdapter(cmd)
+                    conn.Open()
+                    da.Fill(dt)
+                End Using
+            End Using
+
+            If dt.Rows.Count = 0 Then
+                MessageBox.Show("No mailed cases found for the selected RAB, arbiter, and filed date range.",
+                            "No Records",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Information)
+            End If
+
+            ShowSummaryReportDetailPopup(
+            dt,
+            "Mailed Cases Details - " & rab & " - " & arbiterName
+        )
+
+        Catch ex As MySqlException
+            MessageBox.Show("MySQL error loading mailed cases details: " & ex.Message,
+                        "Database Error",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error)
+
+        Catch ex As Exception
+            MessageBox.Show("Error loading mailed cases details: " & ex.Message,
+                        "Application Error",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Error)
         End Try
